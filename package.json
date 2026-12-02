@@ -1,0 +1,65 @@
+{
+  "name": "casing-design-graphical-method",
+  "productName": "Casing Design - Graphical Method",
+  "version": "1.0.0",
+  "description": "Casing design by the graphical method (collapse, burst, tension) with Auto design, grade filter and Add data (Excel / CSV / PDF / image)",
+  "main": "main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Casing Design",
+  "scripts": {
+    "start": "electron .",
+    "prepare-vendor": "node scripts/prepare-vendor.js",
+    "dist": "npm run prepare-vendor && electron-builder --win --publish never",
+    "dist:dir": "npm run prepare-vendor && electron-builder --win --dir --publish never"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "pdfjs-dist": "3.11.174",
+    "tesseract.js": "5.1.1",
+    "tesseract.js-core": "5.1.1",
+    "xlsx": "0.18.5"
+  },
+  "build": {
+    "appId": "com.casingdesign.graphical",
+    "productName": "Casing Design - Graphical Method",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "CasingDesignGraphical-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "CasingDesignGraphical-Portable-${version}.${ext}"
+    }
+  }
+}
